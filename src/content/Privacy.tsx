@@ -1,9 +1,9 @@
 import { site } from '@/lib/site';
 
 // English only for now. Based on what the app actually uses (FullStack/PROJECT_MAP.md):
-// FastAPI on Render, MySQL on DigitalOcean, Gemini (food photos), OpenAI (coach), AdMob,
+// FastAPI on Render, MySQL on DigitalOcean, OpenAI (food photos, coach, live voice), Langfuse, AdMob,
 // RevenueCat, PostHog, Firebase Analytics (Android), Expo push, Google/Apple sign-in.
-export const privacyUpdated = '2026-10-13';
+export const privacyUpdated = '2026-12-23';
 
 export default function Privacy({ lang }: { lang: string }) {
   const mail = <a href={`mailto:${site.email}`}>{site.email}</a>;
@@ -19,10 +19,11 @@ export default function Privacy({ lang }: { lang: string }) {
       <ul>
         <li><b>Account:</b> email address and name, or the details shared by Google or Apple when you sign in with them. You can also start as a guest.</li>
         <li><b>Profile:</b> age, gender, height, weight, activity level, goals and units.</li>
-        <li><b>Health information you choose to add:</b> allergies, intolerances and health conditions, used only to warn you about foods.</li>
+        <li><b>Health information you choose to add:</b> allergies, intolerances and health conditions, used to warn you about foods and, if you use the AI coach, to adapt its answers.</li>
         <li><b>Food diary:</b> meal photos, foods, portions, nutrition values, recipes and meal plans.</li>
         <li><b>Workouts and weight history.</b></li>
-        <li><b>AI coach conversations,</b> typed or spoken. Voice is converted to text on your device.</li>
+        <li><b>AI coach conversations,</b> typed or spoken.</li>
+        <li><b>Microphone and voice:</b> only when you start a voice feature and allow the microphone. When you describe a meal by voice, the speech service on your phone (from Apple or Google) turns it into text. When you talk with the AI coach, your voice is sent to OpenAI so the coach can listen and answer.</li>
         <li><b>Community content:</b> posts, comments, likes and profile picture if you use the community feature.</li>
         <li><b>Messages you send us</b> by email.</li>
       </ul>
@@ -52,18 +53,29 @@ export default function Privacy({ lang }: { lang: string }) {
       </p>
 
       <h2>3. AI processing</h2>
+      <p>CalorAI uses artificial intelligence from OpenAI, a company in the United States. We send OpenAI:</p>
+      <ul>
+        <li><b>Food scans:</b> the meal photo or the meal description you enter, to recognise the food and estimate its nutrition.</li>
+        <li><b>AI coach, typed:</b> your messages and the context needed to answer them, such as your username, weight, goal, activity, food log and health conditions.</li>
+        <li><b>AI coach, live voice:</b> the sound of your voice while you talk, sent directly from your phone to OpenAI, together with the same context. We do not store the sound recording.</li>
+      </ul>
       <p>
-        Meal photos are sent to Google&apos;s Gemini AI to recognise food. Coach questions, together with the context
-        needed to answer them (such as your goals and today&apos;s intake), are sent to OpenAI. These providers process the
-        data on our behalf to return a result. We do not sell your data and do not allow these providers to use it for
-        advertising.
+        OpenAI uses this data to return a result and may also use it to improve its AI. We do not sell your data and do
+        not allow it to be used for advertising.
+      </p>
+      <p>
+        <b>Your permission:</b> newer versions of the app ask for your agreement before the coach sends anything to
+        OpenAI. You can say no and still use the rest of the app, and you can withdraw your agreement at any time in the
+        coach settings. You can also turn off the microphone for CalorAI in your phone settings.
       </p>
 
       <h2>4. Who we share data with</h2>
       <p>We share data only with service providers that help us run CalorAI:</p>
       <ul>
         <li><b>Hosting and storage:</b> Render and DigitalOcean.</li>
-        <li><b>AI:</b> Google (Gemini) and OpenAI.</li>
+        <li><b>AI:</b> OpenAI (food scans, AI coach and live voice).</li>
+        <li><b>AI quality monitoring:</b> Langfuse, which records AI requests and answers so we can find and fix errors.</li>
+        <li><b>Speech to text on your phone:</b> Apple or Google.</li>
         <li><b>Sign-in:</b> Google and Apple.</li>
         <li><b>Payments:</b> Google Play, Apple App Store and RevenueCat.</li>
         <li><b>Ads:</b> Google AdMob.</li>
