@@ -55,18 +55,22 @@ export default function Privacy({ lang }: { lang: string }) {
       <h2>3. AI processing</h2>
       <p>CalorAI uses artificial intelligence from OpenAI, a company in the United States. We send OpenAI:</p>
       <ul>
-        <li><b>Food scans:</b> the meal photo or the meal description you enter, to recognise the food and estimate its nutrition.</li>
-        <li><b>AI coach, typed:</b> your messages and the context needed to answer them, such as your username, weight, goal, activity, food log and health conditions.</li>
+        <li><b>Food scans:</b> the meal photo or the meal description you enter, your country and your health conditions, to recognise the food, estimate its nutrition and warn you.</li>
+        <li><b>AI coach, typed:</b> your messages and the context needed to answer them, such as your username, weight, height, age, gender, goal, activity, food log and health conditions.</li>
         <li><b>AI coach, live voice:</b> the sound of your voice while you talk, sent directly from your phone to OpenAI, together with the same context. We do not store the sound recording.</li>
+        <li><b>Meal plans:</b> your age, weight, height, gender, activity, goal, calorie target, food preferences and allergies.</li>
       </ul>
+      <p>
+        We do not add your email address or user ID to these requests. If you signed up with Google or Apple, your username
+        may be your real name.
+      </p>
       <p>
         OpenAI uses this data to return a result and may also use it to improve its AI. We do not sell your data and do
         not allow it to be used for advertising.
       </p>
       <p>
-        <b>Your permission:</b> newer versions of the app ask for your agreement before the coach sends anything to
-        OpenAI. You can say no and still use the rest of the app, and you can withdraw your agreement at any time in the
-        coach settings. You can also turn off the microphone for CalorAI in your phone settings.
+        <b>Your choices:</b> data goes to OpenAI only when you use one of these features. If you do not want this, do not
+        use them. You can turn off the microphone for CalorAI in your phone settings at any time.
       </p>
 
       <h2>4. Who we share data with</h2>
@@ -74,7 +78,7 @@ export default function Privacy({ lang }: { lang: string }) {
       <ul>
         <li><b>Hosting and storage:</b> Render and DigitalOcean.</li>
         <li><b>AI:</b> OpenAI (food scans, AI coach and live voice).</li>
-        <li><b>AI quality monitoring:</b> Langfuse, which records AI requests and answers so we can find and fix errors.</li>
+        <li><b>AI quality monitoring:</b> Langfuse, which records AI requests and answers, with a user ID for food scans, so we can find and fix errors. Live voice is not recorded there.</li>
         <li><b>Speech to text on your phone:</b> Apple or Google.</li>
         <li><b>Sign-in:</b> Google and Apple.</li>
         <li><b>Payments:</b> Google Play, Apple App Store and RevenueCat.</li>
