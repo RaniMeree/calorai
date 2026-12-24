@@ -32,6 +32,7 @@ Photo results are AI estimates, like a nutrition label. Users can adjust any mea
 - CalorAI vs Cal AI: https://www.calor-ai.com/en/blog/calorai-vs-cal-ai/
 - CalorAI vs MyFitnessPal: https://www.calor-ai.com/en/blog/calorai-vs-myfitnesspal/
 - CalorAI vs SnapCalorie: https://www.calor-ai.com/en/blog/calorai-vs-snapcalorie/
+- Arabic calorie guides (سعرات الأطباق): الكبسة https://www.calor-ai.com/ar/calories/kabsa-calories/، الكشري https://www.calor-ai.com/ar/calories/koshari-calories/، الشاورما https://www.calor-ai.com/ar/calories/chicken-shawarma-calories/، الفلافل https://www.calor-ai.com/ar/calories/falafel-calories/، الفول المدمس https://www.calor-ai.com/ar/calories/ful-medames-calories/، المندي https://www.calor-ai.com/ar/calories/mandi-calories/، الكسكس https://www.calor-ai.com/ar/calories/couscous-calories/
 - Download (both stores): https://www.calor-ai.com/en/download/
 - Google Play: https://play.google.com/store/apps/details?id=com.caloraiapp.app
 - App Store: https://apps.apple.com/app/id6742805996

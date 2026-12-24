@@ -68,6 +68,7 @@ export default async function DishPage(p: Params) {
           <a className="back" href={`/${lang}/blog/`}>← {t.nav.blog}</a>
           <h1>{dish.title}</h1>
           <p className="lead">{dish.description}</p>
+          <time dateTime={dish.date}>{new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(dish.date))}</time>
         </div>
       </header>
       <div className="wrap narrow">
