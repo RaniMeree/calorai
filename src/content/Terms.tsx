@@ -1,6 +1,6 @@
 import { site } from '@/lib/site';
 
-export const termsUpdated = '2026-10-13';
+export const termsUpdated = '2026-12-24';
 
 export default function Terms({ lang }: { lang: string }) {
   const mail = <a href={`mailto:${site.email}`}>{site.email}</a>;
@@ -56,7 +56,9 @@ export default function Terms({ lang }: { lang: string }) {
       <h2>7. Your content</h2>
       <p>
         You own the photos and content you add. You give us permission to store and process them to run the service, and
-        to show community posts to other users. You can delete your content and account at any time.
+        to show community posts to other users. By using CalorAI, you also agree that we may create anonymized data from
+        the food photos and food diary data in your account, and use, license or sell that anonymized data for commercial
+        purposes, as described in our Privacy Policy. You can delete your content and account at any time.
       </p>
 
       <h2>8. Our rights</h2>

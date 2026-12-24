@@ -3,7 +3,7 @@ import { site } from '@/lib/site';
 // English only for now. Based on what the app actually uses (FullStack/PROJECT_MAP.md):
 // FastAPI on Render, MySQL on DigitalOcean, OpenAI (food photos, coach, live voice), Langfuse, AdMob,
 // RevenueCat, PostHog, Firebase Analytics (Android), Expo push, Google/Apple sign-in.
-export const privacyUpdated = '2026-12-23';
+export const privacyUpdated = '2026-12-24';
 
 export default function Privacy({ lang }: { lang: string }) {
   const mail = <a href={`mailto:${site.email}`}>{site.email}</a>;
@@ -45,6 +45,7 @@ export default function Privacy({ lang }: { lang: string }) {
         <li>To show ads in the free version.</li>
         <li>To understand how the app is used, fix bugs and improve features.</li>
         <li>To answer your messages and keep the service safe.</li>
+        <li>To create anonymized data that we may use, license or sell, as described in section 4.</li>
       </ul>
       <p>
         <b>Legal bases (EU/EEA and UK):</b> performance of our contract with you; your explicit consent for health
@@ -65,8 +66,9 @@ export default function Privacy({ lang }: { lang: string }) {
         may be your real name.
       </p>
       <p>
-        OpenAI uses this data to return a result and may also use it to improve its AI. We do not sell your data and do
-        not allow it to be used for advertising.
+        OpenAI uses this data to return a result and may also use it to improve its AI. We do not sell your
+        personal data, and we do not allow the data in these AI requests to be used for advertising. Section 4 explains
+        how we may use anonymized data.
       </p>
       <p>
         <b>Your choices:</b> data goes to OpenAI only when you use one of these features. If you do not want this, do not
@@ -89,6 +91,17 @@ export default function Privacy({ lang }: { lang: string }) {
       <p>
         We may also disclose data if required by law. Community posts are visible to other CalorAI users. We do not sell
         personal data.
+      </p>
+      <p>
+        <b>Anonymized data for commercial use.</b> By using CalorAI, you agree that we may use the food photos and food
+        diary data in your account, including data you added earlier, to create anonymized data. Anonymized data can no
+        longer be linked to you or any other person. We may use, license or sell it for commercial purposes, for example
+        to companies that do food research or train AI. It does not include your name, email, user ID, health conditions,
+        exact location, or photos that show people or personal details.
+      </p>
+      <p>
+        You can object to this use, or ask us to delete your data, by email. Data that was already anonymized cannot be
+        found and removed, because it is no longer linked to you.
       </p>
 
       <h2>5. International transfers</h2>
