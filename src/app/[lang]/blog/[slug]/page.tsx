@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { isLocale, type Locale } from '@/i18n/config';
+import { dir, isLocale, type Locale } from '@/i18n/config';
 import { seo } from '@/lib/page';
 import { getDictionary } from '@/i18n/getDictionary';
-import { posts, getPost } from '@/content/posts';
+import { posts, getPost, postsFor, postLang } from '@/content/posts';
 import { dishes, dishesFor, dishLabels } from '@/content/dishes';
 import { site } from '@/lib/site';
 import PostBody from '@/components/PostBody';
@@ -18,13 +18,16 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const { lang, slug } = await params;
-  const post = getPost(slug);
+  const { lang: raw, slug } = await params;
+  const lang: Locale = isLocale(raw) ? raw : 'en';
+  const post = getPost(lang, slug);
   if (!post) return {};
+  const own = postLang(post);
+  const url = `/${own}/blog/${slug}/`;
   return {
     title: post.title,
     description: post.description,
-    ...seo(isLocale(lang) ? lang : 'en', `blog/${slug}`, true),
+    ...(own === 'en' ? seo(lang, `blog/${slug}`, true) : { alternates: { canonical: url, languages: { [own]: url } } }),
     openGraph: { type: 'article', title: post.title, description: post.description, images: [`/blog/${post.cover}.webp`] },
   };
 }
@@ -32,24 +35,26 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function Article({ params }: Params) {
   const { lang: raw, slug } = await params;
   const lang: Locale = isLocale(raw) ? raw : 'en';
-  const post = getPost(slug);
+  const post = getPost(lang, slug);
   if (!post) notFound();
+  const own = postLang(post);
   const t = await getDictionary(lang);
   // Related: same category first, starting after this post so each post links to different ones.
-  const i = posts.findIndex((p) => p.slug === slug);
-  const ring = [...posts.slice(i + 1), ...posts.slice(0, i)];
+  const list = postsFor(lang);
+  const i = list.findIndex((p) => p.slug === slug);
+  const ring = [...list.slice(i + 1), ...list.slice(0, i)];
   const related = [...ring.filter((p) => p.category === post.category), ...ring.filter((p) => p.category !== post.category)].slice(0, 6);
-  // Articles are English, so the dish list is labelled in English with the English dish first.
-  const dishLinks = [...dishesFor('en'), ...dishes.filter((d) => d.lang !== 'en')];
-  const l = dishLabels.en!;
+  // The dish list is labelled in the article's language, with that language's dishes first.
+  const dishLinks = [...dishesFor(own), ...dishes.filter((d) => d.lang !== own)];
+  const l = dishLabels[own]!;
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'Article', headline: post.title, description: post.description,
-    datePublished: post.date, image: `${site.url}/blog/${post.cover}.webp`, inLanguage: 'en',
+    datePublished: post.date, image: `${site.url}/blog/${post.cover}.webp`, inLanguage: own,
     author: { '@type': 'Organization', name: site.name }, publisher: { '@type': 'Organization', name: site.company },
   };
 
   return (
-    <article lang="en" dir="ltr">
+    <article lang={own} dir={dir(own)}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <header className="post-hero">
         <div className="wrap narrow">
@@ -84,7 +89,7 @@ export default async function Article({ params }: Params) {
           <ul className="dish-more">
             {dishLinks.map((d) => (
               <li key={d.slug}>
-                <a href={`/${d.lang}/calories/${d.slug}/`} hrefLang={d.lang} lang={d.lang}>{d.lang === 'en' ? d.title : d.name}</a>
+                <a href={`/${d.lang}/calories/${d.slug}/`} hrefLang={d.lang} lang={d.lang}>{d.lang === own ? d.title : d.name}</a>
               </li>
             ))}
           </ul>
@@ -100,7 +105,7 @@ export default async function Article({ params }: Params) {
           <h2 className="center mb">{t.blogPage.more}</h2>
           <div className="post-grid">
             {related.map((r) => (
-              <a key={r.slug} className="post-card" href={`/${lang}/blog/${r.slug}/`}>
+              <a key={r.slug} className="post-card" lang={postLang(r)} href={`/${lang}/blog/${r.slug}/`}>
                 <img src={`/blog/${r.cover}.webp`} alt="" width={1200} height={675} loading="lazy" />
                 <div className="post-card-body"><span className="tag">{r.category}</span><h3>{r.title}</h3></div>
               </a>

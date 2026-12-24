@@ -48,7 +48,7 @@ export default async function DishPage(p: Params) {
   ];
   const nutrition = {
     '@context': 'https://schema.org', '@type': 'Article', headline: dish.title, description: dish.description,
-    datePublished: dish.date, inLanguage: lang, image: `${site.url}/dishes/${dish.slug}.webp`,
+    datePublished: dish.date, dateModified: dish.updated ?? dish.date, inLanguage: lang, image: `${site.url}/dishes/${dish.slug}.webp`,
     about: {
       '@type': 'MenuItem', name: dish.name,
       nutrition: {

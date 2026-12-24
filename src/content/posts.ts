@@ -1,12 +1,15 @@
-// Blog articles (English). Built from the CalorAI tip posts in "new campaign/14-tip-posts".
+import type { Locale } from '@/i18n/config';
+
+// Blog articles, English unless a post sets `lang`. Built from the CalorAI tip posts in "new campaign/14-tip-posts".
 // Body format: blocks separated by a blank line. "## " = heading, "- " lines = list,
 // "{graphic}" = the post's tip graphic, "| a | b |" lines = table, anything else = paragraph. **bold** is supported.
 
 export type Post = {
   slug: string;
+  lang?: Locale;    // language the article is written in; English when missing
   title: string;
   description: string;
-  category: 'Tips' | 'Same calories' | 'Comparisons';
+  category: 'Tips' | 'Same calories' | 'Comparisons' | 'مقارنات';
   cover: string;    // public/blog/<cover>.webp
   graphic: string;  // public/blog/<graphic>.webp (the social tip image)
   minutes: number;
@@ -40,7 +43,7 @@ We make CalorAI, so we are not neutral. We tried to keep this comparison fair an
 | **Cal AI** | Photo, barcode, text | Scan results need a subscription (3-day trial) | Varies, about $30–70/year | 15 | Fast photo logging, iPhone depth sensor |
 | **MyFitnessPal** | Search, barcode*, Meal Scan*, voice* | Yes, basic logging with ads | Premium $19.99/month or $79.99/year | 20, no Arabic or Hindi | Huge food database (*Premium) |
 | **SnapCalorie** | Photo, voice | Yes, core features free | Premium $19.99/month or $149/year | English | Free photo logging |
-| **MacroFactor** | Search, barcode | Free trial, then paid | Subscription | Not stated | Adaptive targets for serious trackers |
+| **MacroFactor** | Photo, text, speech, barcode | Free trial, then paid | Subscription | English, German, Japanese | Adaptive targets for serious trackers |
 | **Cronometer** | Search, barcode | Yes, detailed free plan | Gold is paid | Not stated | Vitamins and minerals in detail |
 
 ## CalorAI
@@ -68,10 +71,10 @@ A photo-first app that keeps its core features free and uses depth data to estim
 - **Limits:** fewer extras such as meal planning or detailed coaching.
 
 ## MacroFactor
-Not a photo app first. It adapts your calorie target each week based on your weight trend.
+It adapts your calorie target based on your weight trend. You can log by AI photo, description, speech, barcode or nutrition label.
 
 - **Strengths:** smart, adaptive targets.
-- **Limits:** paid after the trial; more manual logging.
+- **Limits:** paid after the trial, with no free tier; three languages.
 
 ## Cronometer
 Known for accurate, verified nutrition data and detailed vitamin and mineral tracking.
@@ -89,6 +92,67 @@ Known for accurate, verified nutrition data and detailed vitamin and mineral tra
 
 ## A note on accuracy
 Every AI calorie counter gives an estimate. Simple meals are easier to recognise than mixed dishes, sauces and oils. Pick an app that lets you correct the portion before you save, and the numbers will be close enough to guide your choices.`,
+  },
+  {
+    slug: 'cal-ai-alternatives',
+    title: 'Cal AI alternatives in 2026: 8 apps compared by language and free use',
+    description: 'Eight Cal AI alternatives compared: which offer free photo logging, how many languages each supports and who each one suits. Checked December 24, 2026.',
+    category: 'Comparisons', cover: 'cal-ai-alternatives', graphic: 'cal-ai-alternatives', minutes: 5, date: '2026-12-24',
+    sources: [
+      'App Store listings and their language lists, plus Google Play listings and calfix.app, checked December 24, 2026. Android apps can support other languages.',
+      'We did not test the accuracy of the other apps. Features and plans are what each company states, and they change often.',
+      'Disclosure: this article is published by the team behind CalorAI.',
+    ],
+    body: `**Short answer:** for logging in your own language by photo, text or voice, try **CalorAI** (18 languages). For photo scans advertised as free and unlimited, look at **CalFix**. For a free food database with a barcode scanner, look at **FatSecret**. For adaptive targets, look at **MacroFactor**, which is paid.
+
+We make CalorAI, so we are not neutral. For that reason this page also says where another app is the better choice.
+
+## Why people look for an alternative
+Cal AI is fast and popular, with a 4.8 rating from about 381,000 US App Store ratings. Its own listing says that food scan results require a subscription. It supports 15 languages, so Turkish, Farsi, Swedish and Greek, for example, are not on its list.
+
+## Quick comparison
+| App | Photo logging | Barcode | Free use | Languages |
+|---|---|---|---|---|
+| **CalorAI** | Yes | No | Free to download and start, Pro is optional | 18, incl. Arabic, Farsi, Kurdish |
+| **CalFix** | Yes | Yes | Unlimited scans advertised as free; premium removes ads | 19, incl. Arabic, Hindi |
+| **FatSecret** | Yes, image recognition | Yes | Free, Premium is optional | 23, incl. Arabic |
+| **Food AI** | Yes | Yes | Free with ads, optional subscription | 29, incl. Arabic, Hebrew |
+| **SnapCalorie** | Yes, uses depth sensors | Label scanner | Free download, in-app purchases | English |
+| **Lifesum** | Yes | Yes | Limited features | 14 |
+| **MyFitnessPal** | Yes, Premium | Yes, Premium | Basic logging with ads | 19 listed, no Arabic |
+| **MacroFactor** | Yes | Yes | Trial only, no free tier | English, German, Japanese |
+
+## Best for logging in your own language: CalorAI
+Take a photo, pick one from your gallery, type the meal or say it. CalorAI estimates calories, protein, carbs and fat, and you can change the portion before saving. Arabic and Farsi use a full right-to-left layout, and the app also has Kurdish, Danish, Finnish, Greek, Swedish and Turkish.
+
+- **Pick it for:** your language, four ways to log, and food, workouts and weight in one app.
+- **Skip it if:** you mostly eat packaged food, because there is no barcode scanner.
+
+CalorAI is made by Intellivation AB in Sweden, at calor-ai.com. It is not related to Cal AI, and several other apps use a similar name.
+
+## Best for free photo scans: CalFix
+CalFix advertises unlimited AI scans, barcode lookup and meal plans for free. Its App Store listing says optional premium plans remove ads and unlock advanced reports.
+
+## Best free food database: FatSecret
+FatSecret is a long-running calorie counter with a barcode scanner, a food diary and image recognition. Premium adds extras. It suits you if you prefer searching for a food over photographing it.
+
+## Best for portion measuring: SnapCalorie
+SnapCalorie uses computer vision and phone depth sensors to measure portions, and accepts voice notes. Its App Store page lists English only.
+
+## Best for adaptive targets: MacroFactor
+MacroFactor adjusts your targets as your weight changes, and logs by AI photo, description, speech, barcode or label. It states plainly that there is no free tier after the trial.
+
+## Is MyFitnessPal an alternative to Cal AI?
+Partly. MyFitnessPal announced in March 2026 that it had bought Cal AI, so both now have the same owner. MyFitnessPal is still a separate app with more than 20.5 million foods, and its meal scan, barcode scan and voice logging are Premium features.
+
+## How to choose in one day
+- Pick two apps and log the same three meals in both.
+- Include one home-cooked dish, not only a banana.
+- Check how many taps it takes to correct a wrong portion.
+- Read what needs a subscription before you start a trial.
+
+## Are photo calorie counters accurate?
+They give estimates. A photo cannot show the oil in the pan or the exact weight of the meat. Correct the portion, add the oil or sauce when you know it, and judge your progress over weeks instead of single meals.`,
   },
   {
     slug: 'calorai-vs-cal-ai',
@@ -857,6 +921,78 @@ That is a high target and more than many people need. A large research review fo
 ## Food alone won't do it
 Muscle needs a reason to grow. Combine your eating with regular resistance training, log those workouts, and give yourself enough sleep to recover.`,
   },
+  {
+    slug: 'best-arabic-calorie-counter-app',
+    lang: 'ar',
+    title: 'أفضل تطبيق لحساب السعرات الحرارية بالعربية (2026)',
+    description: 'مقارنة 8 تطبيقات لحساب السعرات: أيها واجهته عربية، وأيها يحسب من الصورة، وما المجاني منها. معلومات راجعناها في 24 ديسمبر 2026.',
+    category: 'مقارنات', cover: 'best-arabic-calorie-counter-app', graphic: 'best-arabic-calorie-counter-app', minutes: 5, date: '2026-12-24',
+    sources: [
+      'صفحات التطبيقات في App Store وGoogle Play، والمواقع الرسمية mezan.io وhasba.app وcalhabibi.com وcalfix.app، راجعناها في 24 ديسمبر 2026.',
+      'لم نختبر دقة التطبيقات الأخرى بأنفسنا. المقارنة مبنية على ما تعلنه كل شركة، والأسعار والميزات تتغير، فتأكد من المتجر قبل الاشتراك.',
+      'إفصاح: هذه الصفحة منشورة من فريق CalorAI.',
+    ],
+    body: `**الجواب المختصر:** لا يوجد تطبيق واحد هو الأفضل للجميع. إذا أردت واجهة عربية وتسجيل الوجبة بالصورة أو النص أو الصوت، فجرّب **CalorAI**. وإذا كنت في السعودية وتأكل منتجات محلية معلّبة، فتطبيق **حسبة** فيه باركود مجاني. وإذا كنت تريد قاعدة أطعمة مع باركود وواجهة عربية، ففيه **FatSecret**.
+
+نحن نصنع CalorAI، فلسنا طرفًا محايدًا. لذلك نذكر هنا أين تتفوق التطبيقات الأخرى أيضًا.
+
+## مقارنة سريعة
+| التطبيق | العربية | حساب السعرات من الصورة | باركود | المجاني |
+|---|---|---|---|---|
+| **CalorAI** | نعم، و17 لغة أخرى | نعم | لا | التحميل والبداية مجانًا، وPro اختياري |
+| **ميزان** | نعم، والإنجليزية | نعم، للمشتركين فقط | نعم | التحميل مجاني |
+| **حسبة** | نعم | نعم، في النسخة المميزة | نعم، مجانًا | البحث والباركود وميزانية السعرات |
+| **كال حبيبي** | نعم، والإنجليزية | نعم | نعم | تجربة مجانية ثم اشتراك |
+| **Kam Calorie** | يفهم وصفك بالعربية | نعم | غير مذكور | 10 تسجيلات بالذكاء الاصطناعي شهريًا |
+| **Cal AI** | نعم، ضمن 15 لغة | نعم، والنتائج تحتاج اشتراكًا | نعم | التحميل مجاني |
+| **CalFix** | نعم | نعم | نعم | المسح مجاني حسب موقعه |
+| **FatSecret** | نعم، ضمن 23 لغة | نعم، التعرف على الصور | نعم | مجاني مع اشتراك اختياري |
+
+## هل يدعم MyFitnessPal اللغة العربية؟
+لا تظهر العربية بين لغات MyFitnessPal في صفحته على App Store، ووصفه في Google Play يظهر بالإنجليزية حتى عند اختيار العربية (راجعناه في 24 ديسمبر 2026). قاعدة أطعمته كبيرة جدًا، أكثر من 20.5 مليون صنف حسب الشركة، لكن مسح الباركود وتصوير الوجبة ضمن الاشتراك المدفوع.
+
+## CalorAI: للتسجيل السريع بالعربية
+صوّر طبقك أو اختر صورة من المعرض أو اكتب ما أكلته أو قله بصوتك، فيقدّر CalorAI السعرات والبروتين والكربوهيدرات والدهون. الواجهة عربية من اليمين إلى اليسار، ويعمل على أندرويد وآيفون وآيباد. فيه أيضًا مدرب تغذية ذكي، وخطة وجبات، وأكثر من 100 تمرين، وتنبيهات غذائية لأكثر من 20 حالة صحية.
+
+- **أين يتفوق:** أربع طرق للتسجيل، و18 لغة، ومتابعة الأكل والتمارين والوزن في مكان واحد.
+- **ما ينقصه:** لا يوجد ماسح باركود، ومجتمعه أصغر من التطبيقات العالمية.
+
+CalorAI من شركة Intellivation AB في السويد، وموقعه الرسمي calor-ai.com. توجد تطبيقات أخرى باسم مشابه، فتأكد من اسم الشركة قبل التحميل.
+
+## متى تختار تطبيقًا آخر؟
+- **حسبة:** إذا كنت تشتري منتجات سعودية معلّبة وتريد البحث والباركود مجانًا.
+- **ميزان:** إذا أردت تطبيقًا بالعربية والإنجليزية فقط ولا تمانع الاشتراك لتحليل الصور.
+- **كال حبيبي:** إذا أردت التصوير والباركود معًا، واشتراكًا بعد فترة تجريبية.
+- **Kam Calorie:** إذا كنت تصف الأكل المصري أو الخليجي أو الشامي بلهجتك وتسجّل وجبات قليلة في الشهر.
+- **FatSecret:** إذا كنت تفضّل البحث في قاعدة أطعمة مع باركود.
+
+## كم سعرة في الأطباق العربية؟
+الأرقام تقديرات لحصة عادية من صفحات السعرات في موقعنا، وتتغير حسب الوصفة والزيت وحجم الصحن.
+
+| الطبق | الحصة | السعرات التقريبية |
+|---|---|---|
+| الكبسة | صحن كبسة دجاج | 600 |
+| المندي | صحن مندي دجاج | 700 |
+| الكشري | طبق وسط | 630 |
+| الشاورما | ساندويش دجاج | 520 |
+| الفول المدمس | صحن بملعقة زيت زيتون | 380 |
+| الفلافل | حبة واحدة مقلية | 57 |
+
+## هل حساب السعرات من الصورة دقيق؟
+كل تطبيق يعطيك تقديرًا وليس قياسًا. الصورة لا تُظهر السمن أو الزيت داخل الرز، ولا وزن اللحم بدقة. راجع الكمية وعدّلها قبل الحفظ، واذكر الزيت أو السمن إذا كنت تعرف كميته.
+
+## كيف تختار في يوم واحد
+- حمّل تطبيقين وسجّل فيهما وجبات اليوم نفسها.
+- جرّب طبقًا بيتيًا، مثل الكبسة أو الملوخية، وليس تفاحة فقط.
+- انظر كم خطوة تحتاج لتصحيح الكمية.
+- اقرأ ما هو مجاني وما يحتاج اشتراكًا قبل بدء أي تجربة.`,
+  },
 ];
 
-export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
+export const postLang = (p: Post): Locale => p.lang ?? 'en';
+// The article shown at /<lang>/blog/<slug>/. English articles open under every language; others only under their own.
+export const getPost = (lang: Locale, slug: string) =>
+  posts.find((p) => p.slug === slug && (postLang(p) === 'en' || p.lang === lang));
+// Articles listed on /<lang>/blog/: the ones written in that language first, then the English ones.
+export const postsFor = (lang: Locale) =>
+  [...posts.filter((p) => p.lang === lang), ...posts.filter((p) => postLang(p) === 'en')];

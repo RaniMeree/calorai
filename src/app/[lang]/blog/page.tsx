@@ -1,6 +1,6 @@
 import { load, pageMeta, type LangParams } from '@/lib/page';
 import { PageHero, Cta } from '@/components/Sections';
-import { posts } from '@/content/posts';
+import { postsFor, postLang } from '@/content/posts';
 import { dishesFor, dishLabels } from '@/content/dishes';
 
 export async function generateMetadata(p: LangParams) {
@@ -10,7 +10,7 @@ export async function generateMetadata(p: LangParams) {
 
 export default async function Blog(p: LangParams) {
   const { lang, t } = await load(p);
-  const [first, ...rest] = posts;
+  const [first, ...rest] = postsFor(lang);
   const dishes = dishesFor(lang);
   return (
     <>
@@ -27,7 +27,7 @@ export default async function Blog(p: LangParams) {
       )}
       <section className="section">
         <div className="wrap">
-          <a className="post-feature" href={`/${lang}/blog/${first.slug}/`}>
+          <a className="post-feature" lang={postLang(first)} href={`/${lang}/blog/${first.slug}/`}>
             <img src={`/blog/${first.cover}.webp`} alt="" width={1200} height={675} />
             <div>
               <span className="tag">{first.category}</span>
