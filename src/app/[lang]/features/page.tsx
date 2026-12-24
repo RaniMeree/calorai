@@ -1,10 +1,11 @@
 import { load, pageMeta, type LangParams } from '@/lib/page';
+import { metaTitles } from '@/content/metaTitles';
 import { PageHero, Spotlight, Cta } from '@/components/Sections';
 import StoreButtons from '@/components/StoreButtons';
 
 export async function generateMetadata(p: LangParams) {
   const { lang, t } = await load(p);
-  return pageMeta(lang, 'features', t.featuresPage.title, t.featuresPage.sub);
+  return pageMeta(lang, 'features', metaTitles[lang]['features'], t.featuresPage.sub);
 }
 
 export default async function Features(p: LangParams) {

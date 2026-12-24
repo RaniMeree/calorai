@@ -50,7 +50,7 @@ Take a photo, pick one from your gallery, type what you ate or say it out loud, 
 - **Limits:** no barcode scanner; smaller community than the big apps.
 
 ## Cal AI
-One of the best-known photo calorie apps, with a very high App Store rating. It uses the iPhone depth sensor to estimate portion size and supports barcode scanning.
+One of the best-known photo calorie apps, with a very high App Store rating. MyFitnessPal announced in March 2026 that it had bought Cal AI; it remains a separate app. It uses the iPhone depth sensor to estimate portion size and supports barcode scanning.
 
 - **Strengths:** fast and polished; barcode scanning; syncs with Apple Health and Google Fit.
 - **Limits:** the App Store listing says food scan results require a subscription.
@@ -100,7 +100,7 @@ Every AI calorie counter gives an estimate. Simple meals are easier to recognise
       'US prices; they vary by country and change often.',
       'Disclosure: this article is published by the team behind CalorAI.',
     ],
-    body: `CalorAI and Cal AI have similar names and the same basic idea: take a photo of your meal and get the calories. They are separate apps from different companies. CalorAI is made by Intellivation AB in Sweden; Cal AI is made by Viral Development LLC.
+    body: `CalorAI and Cal AI have similar names and the same basic idea: take a photo of your meal and get the calories. They are separate apps from different companies. CalorAI is made by Intellivation AB in Sweden; Cal AI is made by Viral Development LLC and has belonged to MyFitnessPal since a deal announced in March 2026.
 
 We make CalorAI, so here are the facts side by side, including where Cal AI is stronger.
 
@@ -118,7 +118,7 @@ We make CalorAI, so here are the facts side by side, including where Cal AI is s
 | Weight goal plan | Yes, weekly pace and milestones | Weight tracking |
 | AI nutrition coach (chat) | Yes | Not mentioned |
 | Platforms | Android, iPhone, iPad | Android, iPhone |
-| Company | Intellivation AB, Sweden | Viral Development LLC, USA |
+| Company | Intellivation AB, Sweden | Viral Development LLC, USA (owned by MyFitnessPal) |
 
 ## Where Cal AI is stronger
 - **Barcode scanning** for packaged food.

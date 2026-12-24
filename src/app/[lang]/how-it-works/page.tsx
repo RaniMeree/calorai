@@ -1,11 +1,12 @@
 import { load, pageMeta, type LangParams } from '@/lib/page';
+import { metaTitles } from '@/content/metaTitles';
 import { PageHero, Cta } from '@/components/Sections';
 import Phone from '@/components/Phone';
 import Icon from '@/components/Icon';
 
 export async function generateMetadata(p: LangParams) {
   const { lang, t } = await load(p);
-  return pageMeta(lang, 'how-it-works', t.howPage.title, t.howPage.sub);
+  return pageMeta(lang, 'how-it-works', metaTitles[lang]['how-it-works'], t.howPage.sub);
 }
 
 export default async function HowItWorks(p: LangParams) {

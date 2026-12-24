@@ -1,4 +1,5 @@
 import { load, pageMeta, type LangParams } from '@/lib/page';
+import { metaTitles } from '@/content/metaTitles';
 import { PageHero, Proof } from '@/components/Sections';
 import Phone from '@/components/Phone';
 import Icon from '@/components/Icon';
@@ -6,7 +7,7 @@ import { site } from '@/lib/site';
 
 export async function generateMetadata(p: LangParams) {
   const { lang, t } = await load(p);
-  return pageMeta(lang, 'download', t.downloadPage.title, t.downloadPage.sub);
+  return pageMeta(lang, 'download', metaTitles[lang]['download'], t.downloadPage.sub);
 }
 
 export default async function Download(p: LangParams) {
