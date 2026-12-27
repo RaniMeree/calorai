@@ -8,6 +8,10 @@ import { dishes, dishesFor, dishLabels } from '@/content/dishes';
 import { site } from '@/lib/site';
 import PostBody from '@/components/PostBody';
 import StoreButtons from '@/components/StoreButtons';
+import { calcTexts } from '@/content/calculator';
+
+// Articles about daily targets link to the calculator.
+const calcPosts = ['how-calorai-calculates-your-calories', 'lose-weight-slowly', 'gain-muscle-calories-protein-calorai', 'calories-burned-working-out-calorai', 'best-arabic-calorie-counter-app'];
 
 type Params = { params: Promise<{ lang: string; slug: string }> };
 
@@ -77,6 +81,9 @@ export default async function Article({ params }: Params) {
         </aside>
         <div className="prose post-body">
           <PostBody post={post} />
+          {calcPosts.includes(slug) && (
+            <p><a href={`/${own}/calorie-calculator/`}>{calcTexts[own].h1}</a>: {calcTexts[own].sub}</p>
+          )}
           <aside className="post-cta">
             <img src="/app-icon.png" alt="" width={64} height={64} />
             <div>

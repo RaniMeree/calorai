@@ -5,10 +5,12 @@ import Phone from '@/components/Phone';
 import Icon from '@/components/Icon';
 import { Head, Proof, Cta, Spotlight } from '@/components/Sections';
 import { JsonLd, faqSchema } from '@/components/JsonLd';
+import { calcTexts } from '@/content/calculator';
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
-  const t = await getDictionary(isLocale(lang) ? lang : 'en');
+  const l = isLocale(lang) ? lang : 'en';
+  const t = await getDictionary(l);
   const h = t.home;
 
   return (
@@ -99,6 +101,15 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             {h.faq.items.map((f) => (
               <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section calc-home">
+        <div className="wrap narrow">
+          <div className="calc-link">
+            <div><h2>{calcTexts[l].h1}</h2><p>{calcTexts[l].sub}</p></div>
+            <a className="btn btn-primary" href={`/${l}/calorie-calculator/`}>{calcTexts[l].submit}</a>
           </div>
         </div>
       </section>

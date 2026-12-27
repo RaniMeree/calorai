@@ -14,7 +14,7 @@ const postDates = new Map(posts.map((p) => [`blog/${p.slug}`, p.date]));
 export default function sitemap(): MetadataRoute.Sitemap {
   const postPaths = posts.filter((p) => postLang(p) === 'en').map((p) => `blog/${p.slug}`);
   const englishOnly = ['privacy', 'terms', ...postPaths];
-  const paths = ['', ...pages, ...legalPages, ...postPaths];
+  const paths = ['', ...pages, 'calorie-calculator', ...legalPages, ...postPaths];
   const url = (l: string, p: string) => `${site.url}/${l}/${p ? `${p}/` : ''}`;
   return paths.flatMap((p) => {
     const langs = englishOnly.includes(p) ? ['en'] : translatedLocales;

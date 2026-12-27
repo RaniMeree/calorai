@@ -1,6 +1,7 @@
 import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/getDictionary';
 import { site, legalPages } from '@/lib/site';
+import { calcTexts } from '@/content/calculator';
 import StoreButtons from './StoreButtons';
 
 export default function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
@@ -15,7 +16,10 @@ export default function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
         </div>
         <div>
           <h3>{t.footer.product}</h3>
-          <ul>{['features', 'how-it-works', 'download'].map(link)}</ul>
+          <ul>
+            {['features', 'how-it-works', 'download'].map(link)}
+            <li><a href={`/${lang}/calorie-calculator/`}>{calcTexts[lang].nav}</a></li>
+          </ul>
         </div>
         <div>
           <h3>{t.footer.company}</h3>

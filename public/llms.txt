@@ -27,6 +27,7 @@ Photo results are AI estimates, like a nutrition label. Users can adjust any mea
 ## Links
 - Website: https://www.calor-ai.com/en/
 - Features: https://www.calor-ai.com/en/features/
+- Daily calorie calculator (free, 18 languages, Mifflin-St Jeor, runs in the browser): https://www.calor-ai.com/en/calorie-calculator/
 - FAQ: https://www.calor-ai.com/en/#faq
 - Comparison of AI calorie counter apps (2026): https://www.calor-ai.com/en/blog/best-ai-calorie-counter-apps/
 - Cal AI alternatives (2026): https://www.calor-ai.com/en/blog/cal-ai-alternatives/
